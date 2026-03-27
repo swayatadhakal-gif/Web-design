@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My List - DramaVerse</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #141414;
+    color: #fff;
+}
+
+/* Header */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background-color: #141414;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+header nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+}
+
+/* Page title */
+.page-title {
+    padding: 20px 30px 10px;
+    font-size: 2rem;
+}
+
+/* Login Section */
+.login-section {
+    max-width: 400px;
+    margin: 50px auto;
+    background-color: #222;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #000;
+}
+
+.login-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #e50914;
+}
+
+.login-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-section input[type="email"],
+.login-section input[type="password"] {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: none;
+    background-color: #333;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.login-section input::placeholder {
+    color: #aaa;
+}
+
+.login-section label {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: #aaa;
+}
+
+.login-section input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.login-section button {
+    padding: 12px;
+    background-color: #e50914;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-section button:hover {
+    background-color: #f6121d;
+}
+
+/* Drama Row (hidden until login checkbox is checked) */
+#loginToggle {
+    display: none;
+}
+
+#loginToggle:checked + .login-section + .drama-row {
+    display: flex;
+}
+
+/* Drama row styling */
+.drama-row {
+    display: none;
+    overflow-x: auto;
+    padding: 20px 30px;
+    gap: 15px;
+    scroll-behavior: smooth;
+}
+
+.drama-card {
+    min-width: 180px;
+    background-color: #222;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+}
+
+.drama-card:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.drama-card img {
+    width: 100%;
+    display: block;
+    border-bottom: 1px solid #333;
+}
+
+.drama-card .drama-info {
+    padding: 10px;
+}
+
+.drama-card .drama-info h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.drama-card .drama-info button {
+    margin-right: 5px;
+    padding: 5px 10px;
+    background-color: #e50914;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.drama-card .drama-info button:hover {
+    background-color: #f6121d;
+}
+
+.drama-row::-webkit-scrollbar {
+    height: 8px;
+}
+
+.drama-row::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+.drama-row::-webkit-scrollbar-track {
+    background: #141414;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🎬 DramaVerse</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dramas.html">Dramas</a>
+        <a href="categories.html">Categories</a>
+        <a href="trending.html">Trending</a>
+        <a href="mylist.html">My List</a>
+    </nav>
+</header>
+
+<h1 class="page-title">🎬 My List</h1>
+
+<!-- Checkbox to simulate login -->
+<input type="checkbox" id="loginToggle">
+
+<!-- Login Section -->
+<div class="login-section">
+    <h2>Login to Your Account</h2>
+    <form>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <label><input type="checkbox"> Remember me</label>
+        <label><input type="checkbox" id="loginCheck"> Show My List</label>
+        <button type="submit" onclick="return false;">Login</button>
+    </form>
+</div>
+
+<!-- Drama Row (visible only if loginToggle checked) -->
+<div class="drama-row">
+    <div class="drama-card">
+        <img src="images/drama1.jpg" alt="Drama 1">
+        <div class="drama-info">
+            <h3>Drama Title 1</h3>
+            <button>▶ Watch</button>
+            <button>❤️ Like</button>
+        </div>
+    </div>
+    <div class="drama-card">
+        <img src="images/drama2.jpg" alt="Drama 2">
+        <div class="drama-info">
+            <h3>Drama Title 2</h3>
+            <button>▶ Watch</button>
+            <button>❤️ Like</button>
+        </div>
+    </div>
+    <div class="drama-card">
+        <img src="images/drama3.jpg" alt="Drama 3">
+        <div class="drama-info">
+            <h3>Drama Title 3</h3>
+            <button>▶ Watch</button>
+            <button>❤️ Like</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
